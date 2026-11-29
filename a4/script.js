@@ -8,6 +8,7 @@ const savedPage = document.getElementById("savedJobsPage");
 const savedNotif = document.getElementById("save-confirmation");
 const viewSaved = document.getElementById("view-saved");
 const locationTag = document.getElementById("location-tag");
+const returnSearch = document.getElementById("back-to-jobs");
 
 let currentSelectedJob = null;
 let saveTimeout = 0;
