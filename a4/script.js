@@ -9,6 +9,9 @@ const savedNotif = document.getElementById("save-confirmation");
 const viewSaved = document.getElementById("view-saved");
 const locationTag = document.getElementById("location-tag");
 const returnSearch = document.getElementById("back-to-jobs");
+const searchSuggestions = document.getElementById("autocomplete-dropdown");
+const ottawaSuggestion = document.getElementById("ottawa-suggestion");
+const torontoSuggestion = document.getElementById("toronto-suggestion");
 
 let currentSelectedJob = null;
 let saveTimeout = 0;
@@ -119,10 +122,27 @@ function displaySearchResults(searchQuery){
 searchBar.addEventListener("keydown", (event) => {
     //searched this up
     if(event.key === "Enter") {
+        searchSuggestions.hidden = true;
         const newSearch = searchBar.value.trim();
         sessionStorage.setItem("searchQuery", newSearch);
         displaySearchResults(newSearch);
+    }   else {
+        const currentSearch = searchBar.value.trim().toLowerCase();
+        if(currentSearch.includes("softw")){
+            searchSuggestions.hidden = false;
+        }
     }
+});
+ottawaSuggestion.addEventListener("click", () =>{
+    searchSuggestions.hidden = true;
+    sessionStorage.setItem("searchQuery", "software engineering internship in ottawa");
+    displaySearchResults("software engineering internship in ottawa");
+});
+
+torontoSuggestion.addEventListener("click", () =>{
+    searchSuggestions.hidden = true;
+    sessionStorage.setItem("searchQuery", "software engineering internship in toronto");
+    displaySearchResults("software engineering internship in toronto");
 });
 
 returnSearch.addEventListener("click", (e)=>{
