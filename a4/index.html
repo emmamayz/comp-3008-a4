@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,6 +15,7 @@
         <div class="nav-container">
             <div class="logo">in</div>
 
+            <!-- Search bar -->
             <div class="search-container">
                 <span class="search-icon" aria-hidden="true">⌕</span>
                 <input
@@ -23,9 +23,30 @@
                     id="job-search"
                     aria-label="Search for jobs"
                     placeholder="Software Engineering Internship..."
+                    autocomplete="off"
                 >
+
+                <!-- Autocomplete dropdown -->
+                <div id="autocomplete-dropdown"
+                     class="autocomplete-dropdown">
+                     
+
+                    <button type="button"
+                            id="ottawa-suggestion"
+                            class="autocomplete-item">
+                        Software Engineering Internship in Ottawa
+                    </button>
+
+                    <button type="button"
+                            id="toronto-suggestion"
+                            class="autocomplete-item">
+                        Software Engineering Internship in Toronto
+                    </button>
+
+                </div>
             </div>
 
+            <!-- Navigation links -->
             <nav class="nav-links" aria-label="Main navigation">
                 <button id="home-nav" class="nav-item" type="button" aria-label="Home">
                     <img src="pngs/HomeIcon.svg" alt="" class="nav-icon">
