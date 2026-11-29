@@ -130,6 +130,8 @@ searchBar.addEventListener("keydown", (event) => {
         const currentSearch = searchBar.value.trim().toLowerCase();
         if(currentSearch.includes("softw")){
             searchSuggestions.hidden = false;
+        } else {
+            searchSuggestions.hidden = true;
         }
     }
 });
