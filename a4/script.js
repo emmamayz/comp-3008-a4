@@ -169,9 +169,8 @@ function displaySavedJobs(){
         savedJobList.hidden = false;
         savedEmpty.hidden = true;
         savedJobs.forEach(job => {
-            const jobPosting = document.createElement("button");
+            const jobPosting = document.createElement("div");
             jobPosting.className = "job-card";
-            jobPosting.type = "button";
             jobPosting.dataset.jobId = job.id;
 
             jobPosting.innerHTML = `<div class="job-card-header">
@@ -183,11 +182,20 @@ function displaySavedJobs(){
                                 <span class="mini-tag location-tag">${job.location}</span>
                             </div>
                         </div>
-
                         <p class="job-company">${job.company}</p>
-                        <p class="job-location">${job.detailLocation}</p>`
+                        <p class="job-location">${job.detailLocation}</p>
+                        <button type="button" class="unsave-btn">Unsave</button>`
+                        
             ;
-
+            const unsaveBtn = jobPosting.querySelector(".unsave-btn");
+            unsaveBtn.addEventListener("click", (event) => {
+                //disable click event after clicking
+                event.stopPropagation(); 
+                
+                savedJobs = savedJobs.filter(saved => saved.id !== job.id);
+                
+                displaySavedJobs();
+            });
             savedJobList.appendChild(jobPosting);
         });
     } else {

@@ -57,4 +57,4 @@ const jobData = [
     }
 ];
 
-const savedJobs = [];
+let savedJobs = [];
