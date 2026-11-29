@@ -125,6 +125,12 @@ searchBar.addEventListener("keydown", (event) => {
     }
 });
 
+returnSearch.addEventListener("click", (e)=>{
+    e.preventDefault();
+
+    displaySearchResults(savedSearch);
+})
+
 // save btn
 saveBtn.addEventListener("click", () => {
     if(currentSelectedJob){
